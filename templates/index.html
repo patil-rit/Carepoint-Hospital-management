@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}CarePoint Hospital{% endblock %}
+{% block content %}
+<section class="hero">
+ <div><span class="eyebrow">YOUR HEALTH, OUR PRIORITY</span><h1>Better care starts<br>with better access.</h1>
+ <p>Manage appointments, patient information and hospital services in one simple place.</p>
+ <div class="actions"><a class="btn" href="{{ url_for('register') }}">Get Started</a><a class="btn outline" href="{{ url_for('login') }}">Patient Login</a></div></div>
+ <div class="hero-art"><div class="cross">✚</div><h3>Care that connects</h3><p>Patients · Doctors · Appointments</p></div>
+</section>
+<section class="features">
+ <article><div class="feature-icon">♙</div><h3>Patient Management</h3><p>Maintain patient profiles and contact information.</p></article>
+ <article><div class="feature-icon">⚕</div><h3>Doctor Directory</h3><p>View doctors and their specializations.</p></article>
+ <article><div class="feature-icon">▦</div><h3>Appointments</h3><p>Request visits and track appointment status.</p></article>
+ <article><div class="feature-icon">₹</div><h3>Billing</h3><p>Create invoices and track payment status.</p></article>
+</section>
+{% endblock %}

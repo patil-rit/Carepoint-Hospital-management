@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-head"><div><span class="eyebrow">DIRECTORY</span><h1>Doctors</h1></div></div>
+<div class="panel"><h2>Add doctor</h2><form method="post" class="form-grid">
+<div><label>Full name</label><input name="full_name" required></div><div><label>Specialization</label><input name="specialization" required></div>
+<div><label>Phone</label><input name="phone"></div><div><label>Email</label><input type="email" name="email"></div>
+<div><label>Consultation fee (₹)</label><input type="number" name="consultation_fee" min="0" step="0.01" value="0"></div>
+<div class="align-end"><button class="btn">Add doctor</button></div></form></div>
+<div class="panel"><h2>Doctor list</h2><div class="table-wrap"><table><tr><th>Name</th><th>Specialization</th><th>Phone</th><th>Fee</th></tr>
+{% for d in doctors %}<tr><td>{{ d.full_name }}</td><td>{{ d.specialization }}</td><td>{{ d.phone or '—' }}</td><td>₹{{ d.consultation_fee }}</td></tr>{% else %}<tr><td colspan="4">No doctors.</td></tr>{% endfor %}</table></div></div>
+{% endblock %}

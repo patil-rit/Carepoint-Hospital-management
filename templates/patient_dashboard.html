@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-head"><div><span class="eyebrow">PATIENT PORTAL</span><h1>Hello, {{ session.name }}</h1><p class="muted">Manage your appointments and profile.</p></div>
+<a class="btn" href="{{ url_for('patient_profile') }}">Update Profile</a></div>
+{% if not patient %}<div class="alert warning">Please complete your patient profile before requesting an appointment.</div>{% endif %}
+<div class="panel"><h2>Book an appointment</h2>
+<form method="post" action="{{ url_for('book_appointment') }}" class="form-grid">
+<div><label>Doctor</label><select name="doctor_id" required>{% for d in doctors %}<option value="{{ d.id }}">{{ d.full_name }} — {{ d.specialization }} (₹{{ d.consultation_fee }})</option>{% endfor %}</select></div>
+<div><label>Date</label><input type="date" name="visit_date" min="{{ '' }}" required></div>
+<div><label>Time</label><input type="time" name="visit_time" required></div>
+<div class="span-2"><label>Reason for visit</label><input name="reason" placeholder="Brief reason"></div>
+<div class="span-2"><button class="btn" {% if not patient or not doctors %}disabled{% endif %}>Request appointment</button></div>
+</form></div>
+<div class="panel"><h2>My appointments</h2><div class="table-wrap"><table><tr><th>Doctor</th><th>Specialization</th><th>Date</th><th>Time</th><th>Status</th></tr>
+{% for a in appointments %}<tr><td>{{ a.doctor }}</td><td>{{ a.specialization }}</td><td>{{ a.visit_date }}</td><td>{{ a.visit_time }}</td><td><span class="pill">{{ a.status }}</span></td></tr>{% else %}<tr><td colspan="5">No appointments booked.</td></tr>{% endfor %}</table></div></div>
+{% endblock %}

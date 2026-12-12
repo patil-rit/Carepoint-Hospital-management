@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-head"><div><span class="eyebrow">ADMINISTRATION</span><h1>Hospital dashboard</h1><p class="muted">Overview of hospital activity.</p></div></div>
+<div class="stats">
+<div class="stat"><span>Patients</span><strong>{{ stats.patients }}</strong></div><div class="stat"><span>Active doctors</span><strong>{{ stats.doctors }}</strong></div>
+<div class="stat"><span>Appointments</span><strong>{{ stats.appointments }}</strong></div><div class="stat"><span>Invoices</span><strong>{{ stats.invoices }}</strong></div>
+</div>
+<div class="panel"><h2>Recent appointments</h2><div class="table-wrap"><table><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th></tr>
+{% for a in recent %}<tr><td>{{ a.patient }}</td><td>{{ a.doctor }}</td><td>{{ a.visit_date }}</td><td>{{ a.visit_time }}</td><td><span class="pill">{{ a.status }}</span></td></tr>{% else %}<tr><td colspan="5">No appointments yet.</td></tr>{% endfor %}</table></div></div>
+{% endblock %}

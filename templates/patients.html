@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-head"><div><span class="eyebrow">PATIENT RECORDS</span><h1>Patients</h1></div></div>
+<div class="panel"><div class="table-wrap"><table><tr><th>Name</th><th>DOB</th><th>Gender</th><th>Phone</th><th>Blood group</th><th>Address</th></tr>
+{% for p in patients %}<tr><td>{{ p.full_name }}</td><td>{{ p.dob or '—' }}</td><td>{{ p.gender or '—' }}</td><td>{{ p.phone or '—' }}</td><td>{{ p.blood_group or '—' }}</td><td>{{ p.address or '—' }}</td></tr>{% else %}<tr><td colspan="6">No patient profiles.</td></tr>{% endfor %}</table></div></div>
+{% endblock %}

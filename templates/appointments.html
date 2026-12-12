@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-head"><div><span class="eyebrow">SCHEDULING</span><h1>Appointments</h1></div></div>
+<div class="panel"><div class="table-wrap"><table><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Reason</th><th>Status</th><th>Update</th></tr>
+{% for a in appointments %}<tr><td>{{ a.patient }}</td><td>{{ a.doctor }}</td><td>{{ a.visit_date }}</td><td>{{ a.visit_time }}</td><td>{{ a.reason or '—' }}</td><td>{{ a.status }}</td><td><form method="post" action="{{ url_for('update_appointment',appointment_id=a.id) }}" class="inline-form"><select name="status">{% for s in ['Pending','Confirmed','Completed','Cancelled'] %}<option {{ 'selected' if a.status==s else '' }}>{{ s }}</option>{% endfor %}</select><button class="btn small">Save</button></form></td></tr>{% else %}<tr><td colspan="7">No appointments.</td></tr>{% endfor %}</table></div></div>
+{% endblock %}

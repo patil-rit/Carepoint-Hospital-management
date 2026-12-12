@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<div class="auth-card wide"><h2>Patient profile</h2><form method="post" class="form-grid">
+<div class="span-2"><label>Full name</label><input name="full_name" value="{{ patient.full_name if patient else session.name }}" required></div>
+<div><label>Date of birth</label><input type="date" name="dob" value="{{ patient.dob if patient and patient.dob else '' }}"></div>
+<div><label>Gender</label><select name="gender"><option value="">Select</option>{% for g in ['Female','Male','Other'] %}<option {{ 'selected' if patient and patient.gender==g else '' }}>{{ g }}</option>{% endfor %}</select></div>
+<div><label>Phone</label><input name="phone" value="{{ patient.phone if patient else '' }}"></div>
+<div><label>Blood group</label><input name="blood_group" value="{{ patient.blood_group if patient else '' }}" placeholder="e.g. O+"></div>
+<div class="span-2"><label>Address</label><textarea name="address">{{ patient.address if patient else '' }}</textarea></div>
+<div class="span-2"><button class="btn">Save profile</button></div></form></div>
+{% endblock %}
